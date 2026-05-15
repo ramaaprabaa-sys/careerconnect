@@ -77,23 +77,23 @@ document.addEventListener('DOMContentLoaded', () => {
     const navProfile = document.getElementById('nav-profile');
     const profileName = document.getElementById('profile-name');
     const profileEmail = document.getElementById('profile-email');
-    
+
     // Form Elements
     const appForm = document.getElementById('application-form');
     const resumeInput = document.getElementById('resume');
     const fileNameDisplay = document.getElementById('file-name-display');
     const btnReset = document.getElementById('btn-reset');
-    
+
     // Modals & Toasts
     const toastContainer = document.getElementById('toast-container');
     const successModal = document.getElementById('success-modal');
     const btnCloseModal = document.getElementById('btn-close-modal');
-    
+
     // Jobs & Profile Sections
     const jobList = document.getElementById('job-list');
     const searchInput = document.getElementById('job-search');
     const filterSelect = document.getElementById('job-filter');
-    
+
     const profileDetailsContainer = document.getElementById('profile-details-container');
     const noAppMsg = document.getElementById('no-application-msg');
     const btnDownloadPdf = document.getElementById('btn-download-pdf');
@@ -105,25 +105,25 @@ document.addEventListener('DOMContentLoaded', () => {
             btnLogin.classList.add('hidden');
             userMenu.classList.remove('hidden');
             navProfile.classList.remove('hidden');
-            
+
             // Set nav user details
             document.getElementById('user-name').textContent = user.name;
             document.getElementById('user-avatar').src = user.avatar;
-            
+
             // Set profile section headers
             profileName.textContent = user.name;
             profileEmail.textContent = user.email;
             document.getElementById('profile-img').src = user.avatar;
-            
+
             loadProfileData();
         } else {
             btnLogin.classList.remove('hidden');
             userMenu.classList.add('hidden');
             navProfile.classList.add('hidden');
-            
+
             profileName.textContent = "Not Logged In";
             profileEmail.textContent = "Please sign in to view your details";
-            
+
             profileDetailsContainer.classList.add('hidden');
             noAppMsg.classList.remove('hidden');
             btnDownloadPdf.disabled = true;
@@ -132,7 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     btnLogin.addEventListener('click', () => {
         showToast('Signing in with Google...', 'success');
-        
+
         // Simulate API call delay
         setTimeout(() => {
             const mockUser = {
@@ -194,19 +194,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const filterJobs = () => {
         const searchTerm = searchInput.value.toLowerCase();
         const category = filterSelect.value;
-        
+
         document.getElementById('loading-jobs').classList.remove('hidden');
         jobList.innerHTML = '';
-        
+
         setTimeout(() => {
             const filtered = jobsData.filter(job => {
-                const matchesSearch = job.title.toLowerCase().includes(searchTerm) || 
-                                      job.company.toLowerCase().includes(searchTerm) ||
-                                      job.desc.toLowerCase().includes(searchTerm);
+                const matchesSearch = job.title.toLowerCase().includes(searchTerm) ||
+                    job.company.toLowerCase().includes(searchTerm) ||
+                    job.desc.toLowerCase().includes(searchTerm);
                 const matchesCategory = category === 'all' || job.category === category;
                 return matchesSearch && matchesCategory;
             });
-            
+
             document.getElementById('loading-jobs').classList.add('hidden');
             renderJobs(filtered);
         }, 500); // Simulate network latency
@@ -217,23 +217,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Initial render
     renderJobs(jobsData);
-    
+
     // Expose setJobRole globally for apply buttons
     window.setJobRole = (role) => {
         const roleSelect = document.getElementById('preferredRole');
-        if(roleSelect) {
+        if (roleSelect) {
             roleSelect.value = role;
         }
     };
 
 
     // ===== FORM VALIDATION & SUBMISSION =====
-    
+
     // File upload display logic
-    resumeInput.addEventListener('change', function(e) {
-        if(this.files && this.files.length > 0) {
+    resumeInput.addEventListener('change', function (e) {
+        if (this.files && this.files.length > 0) {
             const file = this.files[0];
-            if(file.type !== "application/pdf") {
+            if (file.type !== "application/pdf") {
                 showError('resume', 'Only PDF files are allowed');
                 this.value = '';
                 fileNameDisplay.textContent = 'Choose a PDF file...';
@@ -248,15 +248,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const showError = (fieldId, message) => {
         const errorDiv = document.getElementById(`err-${fieldId}`);
         const input = document.getElementById(fieldId);
-        if(errorDiv) errorDiv.textContent = message;
-        if(input) input.classList.add('invalid');
+        if (errorDiv) errorDiv.textContent = message;
+        if (input) input.classList.add('invalid');
     };
 
     const clearError = (fieldId) => {
         const errorDiv = document.getElementById(`err-${fieldId}`);
         const input = document.getElementById(fieldId);
-        if(errorDiv) errorDiv.textContent = '';
-        if(input) input.classList.remove('invalid');
+        if (errorDiv) errorDiv.textContent = '';
+        if (input) input.classList.remove('invalid');
     };
 
     const clearAllErrors = () => {
@@ -275,72 +275,72 @@ document.addEventListener('DOMContentLoaded', () => {
         const getValue = id => document.getElementById(id).value.trim();
 
         // Full Name
-        if(getValue('fullName') === '') { showError('fullName', 'Full name is required'); isValid = false; }
-        
+        if (getValue('fullName') === '') { showError('fullName', 'Full name is required'); isValid = false; }
+
         // Email
         const email = getValue('email');
-        if(email === '') { showError('email', 'Email is required'); isValid = false; }
-        else if(!emailRegex.test(email)) { showError('email', 'Invalid email format'); isValid = false; }
-        
+        if (email === '') { showError('email', 'Email is required'); isValid = false; }
+        else if (!emailRegex.test(email)) { showError('email', 'Invalid email format'); isValid = false; }
+
         // Phone
         const phone = getValue('phone');
-        if(phone === '') { showError('phone', 'Phone number is required'); isValid = false; }
-        else if(!phoneRegex.test(phone)) { showError('phone', 'Invalid phone number'); isValid = false; }
-        
+        if (phone === '') { showError('phone', 'Phone number is required'); isValid = false; }
+        else if (!phoneRegex.test(phone)) { showError('phone', 'Invalid phone number'); isValid = false; }
+
         // Dropdowns & dates
-        if(getValue('gender') === '') { showError('gender', 'Please select a gender'); isValid = false; }
-        if(getValue('dob') === '') { showError('dob', 'Date of birth is required'); isValid = false; }
-        if(getValue('qualification') === '') { showError('qualification', 'Qualification is required'); isValid = false; }
-        if(getValue('preferredRole') === '') { showError('preferredRole', 'Preferred role is required'); isValid = false; }
-        
+        if (getValue('gender') === '') { showError('gender', 'Please select a gender'); isValid = false; }
+        if (getValue('dob') === '') { showError('dob', 'Date of birth is required'); isValid = false; }
+        if (getValue('qualification') === '') { showError('qualification', 'Qualification is required'); isValid = false; }
+        if (getValue('preferredRole') === '') { showError('preferredRole', 'Preferred role is required'); isValid = false; }
+
         // Experience & Skills
-        if(getValue('experience') === '') { showError('experience', 'Experience is required'); isValid = false; }
-        if(getValue('skills') === '') { showError('skills', 'Skills are required'); isValid = false; }
-        
+        if (getValue('experience') === '') { showError('experience', 'Experience is required'); isValid = false; }
+        if (getValue('skills') === '') { showError('skills', 'Skills are required'); isValid = false; }
+
         // LinkedIn
         const linkedin = getValue('linkedin');
-        if(linkedin === '') { showError('linkedin', 'LinkedIn profile is required'); isValid = false; }
-        else if(!linkedin.includes('linkedin.com')) { showError('linkedin', 'Must be a valid LinkedIn URL'); isValid = false; }
-        
+        if (linkedin === '') { showError('linkedin', 'LinkedIn profile is required'); isValid = false; }
+        else if (!linkedin.includes('linkedin.com')) { showError('linkedin', 'Must be a valid LinkedIn URL'); isValid = false; }
+
         // Joining Date
-        if(getValue('joiningDate') === '') { showError('joiningDate', 'Available joining date is required'); isValid = false; }
-        
+        if (getValue('joiningDate') === '') { showError('joiningDate', 'Available joining date is required'); isValid = false; }
+
         // Resume
-        if(resumeInput.files.length === 0) { showError('resume', 'Please upload your resume (PDF)'); isValid = false; }
-        
+        if (resumeInput.files.length === 0) { showError('resume', 'Please upload your resume (PDF)'); isValid = false; }
+
         // Declaration
         const declaration = document.getElementById('declaration');
-        if(!declaration.checked) { showError('declaration', 'You must accept the declaration'); isValid = false; }
+        if (!declaration.checked) { showError('declaration', 'You must accept the declaration'); isValid = false; }
 
         return isValid;
     };
 
     appForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        
-        if(!localStorage.getItem('careerConnectUser')) {
+
+        if (!localStorage.getItem('careerConnectUser')) {
             showToast('Please sign in to submit your application', 'error');
             return;
         }
 
-        if(validateForm()) {
+        if (validateForm()) {
             // Collect Data
             const formData = new FormData(appForm);
             const applicationData = Object.fromEntries(formData.entries());
-            
+
             // Remove full file object, just store filename for fake demo
-            if(resumeInput.files.length > 0) {
+            if (resumeInput.files.length > 0) {
                 applicationData.resumeName = resumeInput.files[0].name;
             }
 
             // Save to localStorage
             localStorage.setItem('careerConnectApplication', JSON.stringify(applicationData));
-            
+
             // Show Success
             successModal.classList.remove('hidden');
             appForm.reset();
             fileNameDisplay.textContent = 'Choose a PDF file...';
-            
+
             // Update Profile view
             loadProfileData();
         } else {
@@ -359,12 +359,12 @@ document.addEventListener('DOMContentLoaded', () => {
     function loadProfileData() {
         const appDataStr = localStorage.getItem('careerConnectApplication');
         const user = JSON.parse(localStorage.getItem('careerConnectUser'));
-        
-        if(!user) return; // Not logged in
-        
-        if(appDataStr) {
+
+        if (!user) return; // Not logged in
+
+        if (appDataStr) {
             const data = JSON.parse(appDataStr);
-            
+
             // Populate Details
             document.getElementById('prof-qualification').textContent = data.qualification.toUpperCase();
             document.getElementById('prof-skills').textContent = data.skills;
@@ -373,13 +373,13 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('prof-salary').textContent = data.salary || 'Not specified';
             document.getElementById('prof-joining').textContent = data.joiningDate;
             document.getElementById('prof-phone').textContent = data.phone;
-            
+
             const lnk = document.getElementById('prof-linkedin');
             lnk.href = data.linkedin;
             lnk.textContent = 'View LinkedIn';
-            
+
             const port = document.getElementById('prof-portfolio');
-            if(data.portfolio) {
+            if (data.portfolio) {
                 port.href = data.portfolio;
                 port.textContent = 'View Portfolio';
             } else {
@@ -414,12 +414,12 @@ document.addEventListener('DOMContentLoaded', () => {
     function showToast(message, type = 'success') {
         const toast = document.createElement('div');
         toast.className = `toast ${type}`;
-        
+
         const icon = type === 'success' ? '<i class="fa-solid fa-check-circle"></i>' : '<i class="fa-solid fa-circle-exclamation"></i>';
-        
+
         toast.innerHTML = `${icon} <span>${message}</span>`;
         toastContainer.appendChild(toast);
-        
+
         setTimeout(() => {
             toast.style.animation = 'slideInRight 0.3s forwards reverse';
             setTimeout(() => toast.remove(), 300);
@@ -440,7 +440,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Navbar scroll effect
     window.addEventListener('scroll', () => {
         const nav = document.querySelector('.navbar');
-        if(window.scrollY > 50) {
+        if (window.scrollY > 50) {
             nav.style.background = 'rgba(10, 15, 28, 0.9)';
         } else {
             nav.style.background = 'var(--glass-bg)';
