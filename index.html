@@ -1,20 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Job Hive | Modern Hiring Platform</title>
+    <title>careerconnect</title>
     <link rel="stylesheet" href="style.css">
     <!-- Font Awesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
+
 <body>
     <!-- Navbar -->
     <nav class="navbar">
         <div class="nav-container">
             <div class="logo">
                 <i class="fa-solid fa-hexagon-nodes"></i>
-                <span>Job Hive</span>
+                <span>careerconnect</span>
             </div>
             <ul class="nav-links">
                 <li><a href="#home" class="active">Home</a></li>
@@ -45,8 +47,9 @@
     <!-- Hero Section -->
     <section id="home" class="hero">
         <div class="hero-content fade-in">
-            <h1>Find Your Dream Job with <span>Job Hive</span></h1>
-            <p>Connect with top employers and discover opportunities that match your skills. Join the hive and accelerate your career growth today.</p>
+            <h1>Find Your Dream Job with <span>careerconnect</span></h1>
+            <p>Connect with top employers and discover opportunities that match your skills. Join the hive and
+                accelerate your career growth today.</p>
             <a href="#apply" class="btn btn-large btn-gradient">Apply Now <i class="fa-solid fa-arrow-right"></i></a>
         </div>
         <div class="hero-image fade-in">
@@ -63,7 +66,7 @@
             <h2>Explore Open Roles</h2>
             <p>Find the perfect fit for your expertise</p>
         </div>
-        
+
         <div class="job-controls fade-in">
             <div class="search-box glass-card">
                 <i class="fa-solid fa-magnifying-glass"></i>
@@ -90,7 +93,7 @@
                 <h2>Job Application Form</h2>
                 <p>Fill out the details below to apply for your desired role</p>
             </div>
-            
+
             <form id="application-form">
                 <div class="form-grid">
                     <!-- Personal Details -->
@@ -99,7 +102,7 @@
                         <input type="text" id="fullName" name="fullName" required placeholder="John Doe">
                         <div class="error-msg" id="err-fullName"></div>
                     </div>
-                    
+
                     <div class="form-group">
                         <label for="email">Email ID <span class="required">*</span></label>
                         <input type="email" id="email" name="email" required placeholder="john@example.com">
@@ -145,7 +148,8 @@
 
                     <div class="form-group full-width">
                         <label for="address">Address</label>
-                        <textarea id="address" name="address" rows="2" placeholder="Your residential address"></textarea>
+                        <textarea id="address" name="address" rows="2"
+                            placeholder="Your residential address"></textarea>
                     </div>
 
                     <!-- Professional Details -->
@@ -165,19 +169,22 @@
 
                     <div class="form-group">
                         <label for="experience">Experience (Years) <span class="required">*</span></label>
-                        <input type="number" id="experience" name="experience" min="0" step="0.5" required placeholder="E.g. 2.5">
+                        <input type="number" id="experience" name="experience" min="0" step="0.5" required
+                            placeholder="E.g. 2.5">
                         <div class="error-msg" id="err-experience"></div>
                     </div>
 
                     <div class="form-group full-width">
                         <label for="skills">Skills <span class="required">*</span></label>
-                        <input type="text" id="skills" name="skills" required placeholder="E.g. HTML, CSS, JavaScript, React">
+                        <input type="text" id="skills" name="skills" required
+                            placeholder="E.g. HTML, CSS, JavaScript, React">
                         <div class="error-msg" id="err-skills"></div>
                     </div>
 
                     <div class="form-group">
                         <label for="linkedin">LinkedIn Profile <span class="required">*</span></label>
-                        <input type="url" id="linkedin" name="linkedin" required placeholder="https://linkedin.com/in/username">
+                        <input type="url" id="linkedin" name="linkedin" required
+                            placeholder="https://linkedin.com/in/username">
                         <div class="error-msg" id="err-linkedin"></div>
                     </div>
 
@@ -214,14 +221,16 @@
                     <label class="checkbox-container">
                         <input type="checkbox" id="declaration" name="declaration" required>
                         <span class="checkmark"></span>
-                        I declare that all the information provided above is true to the best of my knowledge. <span class="required">*</span>
+                        I declare that all the information provided above is true to the best of my knowledge. <span
+                            class="required">*</span>
                     </label>
                     <div class="error-msg" id="err-declaration"></div>
                 </div>
 
                 <div class="form-actions">
                     <button type="button" id="btn-reset" class="btn btn-secondary">Reset</button>
-                    <button type="submit" id="btn-submit" class="btn btn-primary btn-gradient">Submit Application</button>
+                    <button type="submit" id="btn-submit" class="btn btn-primary btn-gradient">Submit
+                        Application</button>
                 </div>
             </form>
         </div>
@@ -233,17 +242,20 @@
             <div class="section-header">
                 <h2>Applicant Profile</h2>
             </div>
-            
+
             <div class="profile-card">
                 <div class="profile-header">
-                    <img id="profile-img" src="https://ui-avatars.com/api/?name=User&size=150&background=random" alt="Profile Picture" class="profile-avatar">
+                    <img id="profile-img" src="https://ui-avatars.com/api/?name=User&size=150&background=random"
+                        alt="Profile Picture" class="profile-avatar">
                     <div class="profile-title">
                         <h3 id="profile-name">Not Logged In</h3>
                         <p id="profile-email">Please sign in to view your details</p>
                     </div>
                     <div class="profile-actions">
-                        <button id="btn-edit-profile" class="btn btn-secondary" disabled><i class="fa-solid fa-pen"></i> Edit Profile</button>
-                        <button id="btn-download-pdf" class="btn btn-primary" disabled><i class="fa-solid fa-download"></i> Download PDF</button>
+                        <button id="btn-edit-profile" class="btn btn-secondary" disabled><i class="fa-solid fa-pen"></i>
+                            Edit Profile</button>
+                        <button id="btn-download-pdf" class="btn btn-primary" disabled><i
+                                class="fa-solid fa-download"></i> Download PDF</button>
                     </div>
                 </div>
 
@@ -267,7 +279,7 @@
                         <p><strong>Portfolio:</strong> <a href="#" id="prof-portfolio" target="_blank">-</a></p>
                     </div>
                 </div>
-                
+
                 <div id="no-application-msg" class="empty-state">
                     <i class="fa-solid fa-file-circle-xmark"></i>
                     <p>No application submitted yet.</p>
@@ -282,7 +294,7 @@
         <div class="footer-content">
             <div class="footer-logo">
                 <i class="fa-solid fa-hexagon-nodes"></i>
-                <span>Job Hive</span>
+                <span>careerconnect</span>
                 <p>Empowering careers, connecting talents.</p>
             </div>
             <div class="footer-links">
@@ -313,7 +325,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 Job Hive. All rights reserved.</p>
+            <p>&copy; 2026 careerconnect. All rights reserved.</p>
         </div>
     </footer>
 
@@ -332,4 +344,5 @@
     <!-- Script -->
     <script src="script.js"></script>
 </body>
+
 </html>

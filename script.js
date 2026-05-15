@@ -100,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ===== AUTHENTICATION SYSTEM (Fake Login) =====
     const checkLoginStatus = () => {
-        const user = JSON.parse(localStorage.getItem('jobHiveUser'));
+        const user = JSON.parse(localStorage.getItem('careerConnectUser'));
         if (user) {
             btnLogin.classList.add('hidden');
             userMenu.classList.remove('hidden');
@@ -141,14 +141,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 email: 'john.doe@example.com',
                 avatar: 'https://ui-avatars.com/api/?name=John+Doe&background=3a86ff&color=fff&size=150'
             };
-            localStorage.setItem('jobHiveUser', JSON.stringify(mockUser));
+            localStorage.setItem('careerConnectUser', JSON.stringify(mockUser));
             checkLoginStatus();
             showToast('Successfully logged in!', 'success');
         }, 1000);
     });
 
     btnLogout.addEventListener('click', () => {
-        localStorage.removeItem('jobHiveUser');
+        localStorage.removeItem('careerConnectUser');
         checkLoginStatus();
         showToast('Logged out successfully', 'success');
     });
@@ -318,7 +318,7 @@ document.addEventListener('DOMContentLoaded', () => {
     appForm.addEventListener('submit', (e) => {
         e.preventDefault();
         
-        if(!localStorage.getItem('jobHiveUser')) {
+        if(!localStorage.getItem('careerConnectUser')) {
             showToast('Please sign in to submit your application', 'error');
             return;
         }
@@ -334,7 +334,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             // Save to localStorage
-            localStorage.setItem('jobHiveApplication', JSON.stringify(applicationData));
+            localStorage.setItem('careerConnectApplication', JSON.stringify(applicationData));
             
             // Show Success
             successModal.classList.remove('hidden');
@@ -357,8 +357,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ===== PROFILE LOGIC =====
     function loadProfileData() {
-        const appDataStr = localStorage.getItem('jobHiveApplication');
-        const user = JSON.parse(localStorage.getItem('jobHiveUser'));
+        const appDataStr = localStorage.getItem('careerConnectApplication');
+        const user = JSON.parse(localStorage.getItem('careerConnectUser'));
         
         if(!user) return; // Not logged in
         
